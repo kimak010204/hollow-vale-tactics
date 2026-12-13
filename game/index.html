@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollow Vale Tactics — Turn-Based Fantasy Tactics</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="logo">Hollow Vale <span>Tactics</span></div>
+    <div id="turn-order" aria-label="Turn order"></div>
+    <div id="phase-pill" class="phase-pill player">Your Phase</div>
+  </header>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <div id="objective"></div>
+      <canvas id="board" width="812" height="580"></canvas>
+      <div id="preview"></div>
+      <div id="controls">
+        <button id="btn-ability" class="btn ability">Ability</button>
+        <button id="btn-wait" class="btn">Wait <kbd>W</kbd></button>
+        <button id="btn-undo" class="btn">Undo Move <kbd>Z</kbd></button>
+        <button id="btn-mute" class="btn">Sound: On</button>
+        <button id="btn-end" class="btn end">End Turn <kbd>Space</kbd></button>
+      </div>
+      <div id="message"></div>
+      <div id="help">Blue = move · red = weapon reach · hover foe = damage preview · <kbd>Tab</kbd> next · <kbd>A</kbd> ability · <kbd>Esc</kbd> cancel · forest/ruins = cover</div>
+    </section>
+
+    <aside id="side">
+      <div id="unit-panel"></div>
+      <div id="log-wrap">
+        <div id="log-title">Battle Log</div>
+        <div id="log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Title -->
+  <div id="overlay-title" class="overlay">
+    <div class="card title-card">
+      <div class="title-emblem">★ ★ ★</div>
+      <h1>Hollow Vale Tactics</h1>
+      <p class="tagline">Six heroes. Three battlefields. One vale to take back.</p>
+      <p>Command a knight, spearman, archer, mage, cleric and rogue across the broken ford,
+         the ruined court and the vale itself. Positioning is everything: forest and ruins grant cover,
+         mountains extend an archer's reach, rogues strike hardest from behind, and every shot shows
+         its hit chance, damage and counterattack <b>before</b> you commit.</p>
+      <div class="class-row">
+        <span><b>K</b> Knight — Shield Wall</span><span><b>S</b> Spearman — Brace</span><span><b>A</b> Archer — Piercing Shot</span>
+        <span><b>M</b> Mage — Fireball</span><span><b>C</b> Cleric — Mend</span><span><b>R</b> Rogue — Backstab</span>
+      </div>
+      <button id="btn-start" class="btn big">Begin the Campaign</button>
+      <p class="keys">Mouse + keyboard · <kbd>Tab</kbd> cycle heroes · <kbd>Space</kbd> end turn · <kbd>Z</kbd> undo move · <kbd>M</kbd> mute</p>
+    </div>
+  </div>
+
+  <!-- Victory -->
+  <div id="overlay-victory" class="overlay">
+    <div class="card">
+      <div id="victory-stars">★★★</div>
+      <h1 id="victory-title">Victory!</h1>
+      <p id="victory-text"></p>
+      <button id="btn-next" class="btn big">Next Map</button>
+    </div>
+  </div>
+
+  <!-- Defeat -->
+  <div id="overlay-defeat" class="overlay">
+    <div class="card">
+      <div class="title-emblem defeat-emblem">✕ ✕ ✕</div>
+      <h1>The Vale Falls</h1>
+      <p>Your heroes are broken — but tactics are learned in defeat.<br>
+         Hold the bridge with the knight, keep the cleric behind cover,
+         and let the rogue circle for the backstab.</p>
+      <button id="btn-retry" class="btn big">Retry This Map</button>
+      <button id="btn-again" class="btn">Restart Campaign</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
